@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV — Fatima-Ezzahrae Bouljadiane</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+  --bg:        #0f1117;
+  --surface:   #161b27;
+  --card:      #1e2535;
+  --border:    #2d3548;
+  --accent:    #17315f;
+  --accent2:   #7eb8f7;
+  --accent3:   #1a3a6b;
+  --dark-bar:  #0a0f1e;
+  --text:      #e8edf5;
+  --muted:     #8896b0;
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ======= NAV ======= */
+    /* Barre rouge foncé en haut */
+    nav::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--dark-bar), #6b2a0a, var(--dark-bar));
+      background-size: 200% 100%;
+      animation: slideBar 3s linear infinite;
+    }
+    @keyframes slideBar {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+   nav {
+      background: linear-gradient(135deg, #0d1529 0%, #1a2d52 50%, #0d1529 100%);
+      }
+      nav::before {
+        background: linear-gradient(90deg, #4f8ef7, #1a3a6b, #4f8ef7);
+      }
+      .nav-logo { color: #7eb8f7; }
+      .nav-links a { color: rgba(200,220,255,0.75); 
+      }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: #f5e6c8;
+      letter-spacing: 3px;
+      font-weight: 900;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(245,230,200,0.8);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+      background: #f5e6c8; transition: width var(--transition);
+      border-radius: 1px;
+    }
+    .nav-links a:hover { color: #f5e6c8; }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ======= SECTIONS ======= */
+    section {
+      padding: 110px 5% 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 3rem;
+      color: var(--text);
+    }
+    .section-title span { color: var(--accent); }
+
+    /* ======= HERO ======= */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 70px;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(139,105,20,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 15% 70%, rgba(196,151,42,0.08) 0%, transparent 50%),
+        linear-gradient(160deg, #f8f5f0 0%, #f2ead8 100%);
+      position: relative; overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(139,105,20,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,105,20,0.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+
+    /* Décoration géométrique */
+    #hero::after {
+      content: '';
+      position: absolute; right: -80px; top: 20%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 60px solid rgba(139,105,20,0.06);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: flex; align-items: center; gap: 6%;
+      flex-wrap: wrap;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      position: relative; z-index: 1;
+    }
+
+    .hero-text { flex: 1; min-width: 280px; }
+
+    .hero-greeting {
+      font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 1rem;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      font-weight: 900; line-height: 1.05;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+    }
+    .hero-name em { color: var(--accent); font-style: normal; display: block; }
+
+    .hero-title {
+      font-size: 1rem; color: var(--muted); margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.6s 0.6s forwards;
+      font-weight: 400;
+    }
+
+    .hero-contacts {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.6s 0.8s forwards;
+    }
+
+    .contact-chip {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: white;
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem; border-radius: 100px;
+      font-size: 0.8rem; color: var(--muted); text-decoration: none;
+      transition: all var(--transition);
+      box-shadow: 0 2px 8px rgba(139,105,20,0.08);
+    }
+    .contact-chip i { color: var(--accent); font-size: 0.85rem; }
+    .contact-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(139,105,20,0.15);
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.6s 1s forwards;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.8rem; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: all var(--transition);
+      border: none; font-family: var(--font-body);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      box-shadow: 0 4px 15px rgba(139,105,20,0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent3), var(--accent));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(147, 146, 142, 0.4);
+    }
+    .btn-outline {
+      background: transparent; color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      opacity: 0; animation: fadeIn 0.8s 0.5s forwards;
+      position: relative;
+    }
+
+    .photo-placeholder {
+      width: 260px; height: 320px;
+      border-radius: 24px;
+      border: 3px solid var(--accent2);
+      background: linear-gradient(135deg, rgba(139,105,20,0.12), rgba(196,151,42,0.06));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(139,105,20,0.2);
+    }
+    .photo-placeholder::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(196,151,42,0.2), transparent 70%);
+    }
+    .photo-placeholder i { font-size: 4rem; color: var(--accent); opacity: 0.6; }
+    .photo-placeholder span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Décoration autour de la photo */
+    .photo-deco {
+      position: absolute;
+      top: -15px; right: -15px;
+      width: 290px; height: 350px;
+      border-radius: 28px;
+      border: 2px dashed rgba(139,105,20,0.2);
+      z-index: -1;
+    }
+
+    .hero-badge {
+      position: absolute; bottom: -14px; right: -14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      padding: 0.6rem 1.2rem; border-radius: 10px;
+      font-size: 0.78rem; font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(139,105,20,0.3);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ======= ABOUT ======= */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem;
+      align-items: start; max-width: 1100px;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; line-height: 1.9; }
+
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .stat-card {
+      background: linear-gradient(135deg, #fdf9f4, #f8f0e0);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      text-align: center;
+      transition: all var(--transition);
+      box-shadow: 0 2px 12px rgba(139,105,20,0.07);
+    }
+    .stat-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(139,105,20,0.15);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem; font-weight: 900;
+      color: var(--accent); display: block; line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+
+    /* ======= SKILLS ======= */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .skill-group {
+      background: beige;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: 0 2px 12px rgba(139,105,20,0.06);
+    }
+    .skill-group h3 {
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.4rem; font-weight: 700;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .skill-item { margin-bottom: 1.2rem; }
+    .skill-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .skill-name { font-size: 0.88rem; font-weight: 500; color: var(--accent); }
+    .skill-pct { font-size: 0.8rem; color: var(--accent2); font-weight: 600; }
+    .skill-bar {
+      height: 5px; background: var(--accent); border-radius: 3px; overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent3), var(--accent), var(--accent2));
+      border-radius: 3px; width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .soft-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .soft-tag {
+      background: linear-gradient(135deg, rgba(243, 221, 164, 0.08), rgba(196,151,42,0.05));
+      border: 1px solid rgba(139,105,20,0.2);
+      padding: 0.4rem 0.9rem; border-radius: 100px;
+      font-size: 0.78rem; color: var(--accent);
+      font-weight: 500;
+      transition: all var(--transition); cursor: default;
+    }
+    .soft-tag:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* ======= FORMATION ======= */
+    #formation { background: var(--surface); }
+    .accordion { max-width: 800px; }
+    .acc-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 1rem; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(139,105,20,0.06);
+      transition: box-shadow var(--transition);
+    }
+    .acc-item:hover { box-shadow: 0 6px 20px rgba(139,105,20,0.12); }
+    .acc-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 1.5rem; cursor: pointer;
+      transition: background var(--transition);
+    }
+    .acc-header:hover { background: rgba(245, 232, 199, 0.04); }
+    .acc-header-left { display: flex; align-items: center; gap: 1rem; }
+    .acc-year {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: beige;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 0.3rem 0.8rem; border-radius: 6px; white-space: nowrap;
+    }
+    .acc-title { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+    .acc-school { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .acc-arrow { color: var(--accent); font-size: 0.9rem; transition: transform var(--transition); }
+    .acc-item.active .acc-arrow { transform: rotate(180deg); }
+    .acc-body {
+      display: none;
+      padding: 0 1.5rem 1.5rem;
+      color: var(--muted); font-size: 0.9rem; line-height: 1.8;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ======= FOOTER ======= */
+    footer {
+      text-align: center; padding: 2rem;
+      font-size: 0.82rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    footer span { color:beige; font-weight: 600; }
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      section { padding: 90px 5% 60px; }
+      .hero-inner { flex-direction: column-reverse; text-align: center; }
+      .hero-contacts { justify-content: center; }
+      .hero-cta { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* ======= SCROLL REVEAL ======= */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ======= PROJECTS & CONTACT sections ======= */
+    #projects { background: var(--bg); }
+    #contact { background: var(--surface); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">monCV</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Accueil</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-greeting"> Bonjour, je suis</p>
+      <h1 class="hero-name">Fatima-Ezzahrae <em>Bouljadiane</em></h1>
+      <p class="hero-title">Étudiante en Sciences Informatique — Licence L2 .</p>
+      <div class="hero-contacts">
+        <a href="fatimabouljadiane323@gmail.com" class="contact-chip" target="_blank">
+          <i class="fa fa-envelope"></i> fatimabouljadiane323@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/fatima-bouljadiane-6b7553395" class="contact-chip" target="_blank">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="https://github.com/account" class="contact-chip" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary"><i class="fa fa-eye"></i> Voir mes projets</a>
+        <a href="#contact" class="btn btn-outline"><i class="fa fa-paper-plane"></i> Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="photo-deco"></div>
+      <div class="photo-placeholder">
+        <i class="fa fa-user"></i>
+        <span><img src="cv.png"></span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">Qui suis-je ?</p>
+    <h2 class="section-title">À <span>propos</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Je suis Fatima-Ezzahrae Bouljadiane, étudiante en deuxième année de Licence Informatique à la Faculté des Sciences Semlalia de Marrakech (FSSM), passionnée par le développement web et les nouvelles technologies. Mon parcours m'a amenée à explorer le front-end à travers des technologies comme HTML, CSS, JavaScript, jQuery et ReactJS, avec une forte attirance pour la création d'interfaces modernes et intuitives.</p>
+        <p>J'aime résoudre des problèmes complexes par le code, apprendre continuellement et contribuer à des projets qui ont un impact concret. Ma curiosité me pousse à suivre l'évolution rapide de l'écosystème JavaScript et du développement web en général.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="stat-num">2+</span>
+          <div class="stat-label">Années d'études</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">2+</span>
+          <div class="stat-label">Projets réalisés</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">6+</span>
+          <div class="stat-label">Technologies maîtrisées</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">100%</span>
+          <div class="stat-label">Motivée &amp; disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">Ce que je sais faire</p>
+    <h2 class="section-title">Mes <span> compétences</span></h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3> Développement Web</h3>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">HTML5 / CSS3</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">jQuery</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">ReactJS</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3> Langages &amp; Outils</h3>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">C / C++</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">SQL / MySQL</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Git / GitHub</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3> Compétences personnelles</h3>
+        <div class="soft-tags">
+          <span class="soft-tag">Travail d'équipe</span>
+          <span class="soft-tag">Rigueur</span>
+          <span class="soft-tag">Curiosité</span>
+          <span class="soft-tag">Adaptabilité</span>
+          <span class="soft-tag">Gestion du temps</span>
+          <span class="soft-tag">Communication</span>
+          <span class="soft-tag">Résolution de problèmes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="reveal">
+    <p class="section-label">Mon parcours académique</p>
+    <h2 class="section-title">Ma<span> formation</span></h2>
+    <div class="accordion" id="accordion">
+
+      <div class="acc-item active">
+        <div class="acc-header">
+          <div class="acc-header-left">
+            <span class="acc-year">2024-2025</span>
+            <div>
+              <div class="acc-title">Licence 2 — Informatique</div>
+              <div class="acc-school">Faculté des Sciences Semlalia — Marrakech (FSSM)</div>
+            </div>
+          </div>
+          <i class="fa fa-chevron-down acc-arrow"></i>
+        </div>
+        <div class="acc-body">
+          Deuxième année de la licence informatique avec des modules en Programmation Web (HTML, CSS, JS, jQuery, React), Algorithmes Avancés, Bases de Données Relationnelles, Programmation Orientée Objet avec C++, et Systèmes d'Exploitation.
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-header">
+          <div class="acc-header-left">
+            <span class="acc-year">2022-2023</span>
+            <div>
+              <div class="acc-title">Baccalauréat Sciences Physiques</div>
+              <div class="acc-school">Lycée Moulay Ismail — Kelaa des Sraghna</div>
+            </div>
+          </div>
+          <i class="fa fa-chevron-down acc-arrow"></i>
+        </div>
+        <div class="acc-body">
+          Obtenu avec mention Bien. Matières principales : Mathématiques, Physique-Chimie, SVT.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">Ce que j'ai construit</p>
+    <h2 class="section-title">Mes<span> projets</span></h2>
+    <div id="projects-root"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Travaillons ensemble</p>
+    <h2 class="section-title"> Me<span> contacter</span></h2>
+    <div id="contact-root"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Conçu &amp; développé par <span>Fatima-Ezzahrae Bouljadiane</span> - 2026</p>
+</footer>
+
+<!-- ===== JQUERY ===== -->
+<script>
+$(document).ready(function () {
+  function checkReveal() {
+    $('.reveal').each(function () {
+      if ($(window).scrollTop() + $(window).height() > $(this).offset().top + 60) {
+        $(this).addClass('visible');
+      }
+    });
+  }
+  $(window).on('scroll', checkReveal);
+  checkReveal();
+
+  var skillsAnimated = false;
+  $(window).on('scroll', function () {
+    if (skillsAnimated) return;
+    if ($(window).scrollTop() + $(window).height() > $('#skills').offset().top + 100) {
+      skillsAnimated = true;
+      $('.skill-fill').each(function () {
+        $(this).css('width', $(this).data('width') + '%');
+      });
+    }
+  });
+
+  $(document).on('click', '.acc-header', function () {
+    var item = $(this).closest('.acc-item');
+    var body = item.find('.acc-body');
+    if (item.hasClass('active')) {
+      body.slideUp(300); item.removeClass('active');
+    } else {
+      $('.acc-item.active .acc-body').slideUp(300);
+      $('.acc-item.active').removeClass('active');
+      body.slideDown(300); item.addClass('active');
+    }
+  });
+  $('.acc-item.active .acc-body').show();
+
+  $(window).on('scroll', function () {
+    var scrollPos = $(window).scrollTop() + 80;
+    $('section').each(function () {
+      var id = $(this).attr('id');
+      if (scrollPos >= $(this).offset().top && scrollPos < $(this).offset().top + $(this).outerHeight()) {
+        $('.nav-links a').css('color','');
+        $('.nav-links a[href="#' + id + '"]').css('color', '#f5e6c8');
+      }
+    });
+  });
+});
+</script>
+
+<!-- ===== REACT ===== -->
+<script type="text/babel">
+
+const ProjectCard = ({ title, description, tech, github, demo, icon }) => {
+  const [hovered, setHovered] = React.useState(false);
+  return (
+    <div style={{
+      background: hovered ? 'linear-gradient(135deg, #1a2d52, #1e3a6e)' : '#f2e8d5',
+      border: `2px solid ${hovered ? '#7eb8f7' : '#c9b99a'}`,
+      borderRadius: '16px', padding: '1.8rem',
+      transition: 'all 0.35s cubic-bezier(0.4,0,0.2,1)',
+      transform: hovered ? 'translateY(-6px)' : 'translateY(0)',
+      boxShadow: hovered ? '0 12px 40px rgba(139,105,20,0.15)' : '0 2px 12px rgba(139,105,20,0.06)',
+      display: 'flex', flexDirection: 'column', gap: '1rem',
+    }}
+    onMouseEnter={() => setHovered(true)}
+    onMouseLeave={() => setHovered(false)}>
+      <div style={{fontSize:'2rem'}}>{icon}</div>
+      <div>
+        <h3 style={{fontFamily:'Playfair Display,serif',fontSize:'1.15rem',marginBottom:'0.5rem',color:'#1a1208'}}>{title}</h3>
+        <p style={{color:'#7a6a52',fontSize:'0.87rem',lineHeight:'1.7'}}>{description}</p>
+      </div>
+      <div style={{display:'flex',flexWrap:'wrap',gap:'0.4rem'}}>
+        {tech.map((t,i) => (
+          <span key={i} style={{
+            background:'rgba(139,105,20,0.08)',
+            border:'1px solid rgba(139,105,20,0.25)',
+            color:'#8b6914', padding:'0.25rem 0.7rem',
+            borderRadius:'100px', fontSize:'0.73rem', fontWeight:'600'
+          }}>{t}</span>
+        ))}
+      </div>
+      <div style={{display:'flex',gap:'0.8rem',marginTop:'auto'}}>
+        {github && (
+          <a href={github} target="_blank" style={{
+            display:'inline-flex',alignItems:'center',gap:'0.4rem',
+            color:'#7a6a52',fontSize:'0.82rem',textDecoration:'none',transition:'color 0.3s'
+          }}
+          onMouseEnter={e => e.currentTarget.style.color='#8b6914'}
+          onMouseLeave={e => e.currentTarget.style.color='#7a6a52'}>
+            <i className="fab fa-github"></i> Code
+          </a>
+        )}
+        {demo && (
+          <a href={demo} target="_blank" style={{
+            display:'inline-flex',alignItems:'center',gap:'0.4rem',
+            color:'#7a6a52',fontSize:'0.82rem',textDecoration:'none',transition:'color 0.3s'
+          }}
+          onMouseEnter={e => e.currentTarget.style.color='#8b6914'}
+          onMouseLeave={e => e.currentTarget.style.color='#7a6a52'}>
+            <i className="fa fa-external-link-alt"></i> Démo
+          </a>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const projects = [
+  {
+    icon: '📚',
+    title: 'The FAHS Books',
+    description: 'Site web statique réalisé en groupe présentant une bibliothèque en ligne avec navigation par catégories (Philosophy, Fantasy, Religious, Children). Interface moderne et responsive.',
+    tech: ['HTML5', 'CSS3', 'JavaScript'],
+    github: 'https://github.com',
+    demo: 'https://asmae617.github.io/THE-FAHS-BOOKS../',
+  },
+ 
+  {
+    icon: '🎮',
+    title: 'Little Big Hero',
+    description: 'Jeu interactif développé en groupe.Projet académique en C++ appliquant les principes de la Programmation Orientée Objet : héritage, encapsulation, polymorphisme et gestion de classes.',
+    tech: ['C++', 'POO'],
+    github: 'https://github.com',
+    demo: null,
+  },
+];
+
+const ProjectsApp = () => (
+  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'1.5rem'}}>
+    {projects.map((p,i) => <ProjectCard key={i} {...p} />)}
+  </div>
+);
+
+const ContactForm = () => {
+  const [form, setForm] = React.useState({name:'',email:'',message:''});
+  const [errors, setErrors] = React.useState({});
+  const [sent, setSent] = React.useState(false);
+
+  const validate = () => {
+    const e = {};
+    if (!form.name.trim())    e.name    = 'Le nom est requis.';
+    if (!form.email.trim())   e.email   = "L'email est requis.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Format email invalide.';
+    if (!form.message.trim()) e.message = 'Le message est requis.';
+    return e;
+  };
+
+  const handleChange = e => {
+    setForm({...form,[e.target.name]:e.target.value});
+    setErrors({...errors,[e.target.name]:''});
+  };
+
+  const handleSubmit = () => {
+    const e = validate();
+    if (Object.keys(e).length) { setErrors(e); return; }
+    setSent(true);
+  };
+
+  const inputStyle = (field) => ({
+    width:'100%', padding:'0.8rem 1rem',
+    background:'white', border:`1px solid ${errors[field]?'#c0392b':'#e8ddd0'}`,
+    borderRadius:'8px', color:'#1a1208',
+    fontSize:'0.9rem', fontFamily:'DM Sans,sans-serif',
+    outline:'none', transition:'border-color 0.3s',
+  });
+
+  const labelStyle = { display:'block', marginBottom:'0.4rem', fontSize:'0.78rem', fontWeight:'600', color:'#7a6a52', letterSpacing:'0.08em', textTransform:'uppercase' };
+  const errStyle = { color:'#c0392b', fontSize:'0.78rem', marginTop:'0.3rem' };
+
+  if (sent) return (
+    <div style={{textAlign:'center',padding:'3rem',background:'white',border:'2px solid #c4972a',borderRadius:'16px',maxWidth:'500px',boxShadow:'0 8px 30px rgba(139,105,20,0.12)'}}>
+      <div style={{fontSize:'3rem',marginBottom:'1rem'}}>✅</div>
+      <h3 style={{fontFamily:'Playfair Display,serif',color:'#8b6914',marginBottom:'0.5rem'}}>Message envoyé !</h3>
+      <p style={{color:'#7a6a52',fontSize:'0.9rem'}}>Merci de m'avoir contactée. Je vous répondrai dans les plus brefs délais.</p>
+    </div>
+  );
+
+  return (
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'3rem',maxWidth:'900px',alignItems:'start'}}>
+      <div style={{display:'flex',flexDirection:'column',gap:'1.5rem'}}>
+        <div>
+          <label style={labelStyle}>Nom complet</label>
+          <input name="name" value={form.name} onChange={handleChange} placeholder="Votre nom" style={inputStyle('name')}
+                 onFocus={e=>e.target.style.borderColor='#c4972a'}
+                 onBlur={e=>e.target.style.borderColor=errors.name?'#c0392b':'#e8ddd0'}/>
+          {errors.name && <p style={errStyle}>{errors.name}</p>}
+        </div>
+        <div>
+          <label style={labelStyle}>Adresse email</label>
+          <input name="email" value={form.email} onChange={handleChange} placeholder="votre@email.com" style={inputStyle('email')}
+                 onFocus={e=>e.target.style.borderColor='#c4972a'}
+                 onBlur={e=>e.target.style.borderColor=errors.email?'#c0392b':'#e8ddd0'}/>
+          {errors.email && <p style={errStyle}>{errors.email}</p>}
+        </div>
+        <div>
+          <label style={labelStyle}>Message</label>
+          <textarea name="message" value={form.message} onChange={handleChange} placeholder="Votre message..." rows={5}
+                    style={{...inputStyle('message'),resize:'vertical'}}
+                    onFocus={e=>e.target.style.borderColor='#c4972a'}
+                    onBlur={e=>e.target.style.borderColor=errors.message?'#c0392b':'#e8ddd0'}/>
+          {errors.message && <p style={errStyle}>{errors.message}</p>}
+        </div>
+        <button onClick={handleSubmit} style={{
+          background:'linear-gradient(135deg,#8b6914,#c4972a)',color:'white',
+          border:'none',padding:'0.85rem 2rem',borderRadius:'8px',fontWeight:'700',
+          fontSize:'0.9rem',cursor:'pointer',fontFamily:'DM Sans,sans-serif',
+          transition:'all 0.3s',display:'inline-flex',alignItems:'center',gap:'0.5rem',
+          width:'fit-content',boxShadow:'0 4px 15px rgba(139,105,20,0.3)'
+        }}
+        onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-2px)';e.currentTarget.style.boxShadow='0 6px 20px rgba(139,105,20,0.4)';}}
+        onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='0 4px 15px rgba(139,105,20,0.3)';}}>
+          <i className="fa fa-paper-plane"></i> Envoyer le message
+        </button>
+      </div>
+      <div style={{display:'flex',flexDirection:'column',gap:'1rem'}}>
+        {[
+          {icon:'fa-envelope',label:'Email',val:'fatimabouljadiane323@gmail.com'},
+          {icon:'fab fa-linkedin',label:'LinkedIn',val:'linkedin.com/in/fatima-bouljadiane'},
+          {icon:'fab fa-github',label:'GitHub',val:'github.com/account'},
+          {icon:'fa-map-marker-alt',label:'Localisation',val:'Marrakech, Maroc'},
+        ].map((item,i) => (
+          <div key={i} style={{
+            display:'flex',alignItems:'center',gap:'1rem',
+            background:'white',border:'1px solid #e8ddd0',
+            padding:'1rem 1.2rem',borderRadius:'10px',
+            boxShadow:'0 2px 8px rgba(139,105,20,0.06)',
+            transition:'all 0.3s'
+          }}
+          onMouseEnter={e=>{e.currentTarget.style.borderColor='#c4972a';e.currentTarget.style.transform='translateX(4px)';}}
+          onMouseLeave={e=>{e.currentTarget.style.borderColor='#e8ddd0';e.currentTarget.style.transform='translateX(0)';}}>
+            <i className={`fa ${item.icon}`} style={{color:'#8b6914',width:'20px',textAlign:'center',fontSize:'1rem'}}></i>
+            <div>
+              <div style={{fontSize:'0.72rem',color:'#7a6a52',textTransform:'uppercase',letterSpacing:'0.1em'}}>{item.label}</div>
+              <div style={{fontSize:'0.87rem',marginTop:'0.1rem',color:'#1a1208',fontWeight:'500'}}>{item.val}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('projects-root')).render(<ProjectsApp />);
+ReactDOM.createRoot(document.getElementById('contact-root')).render(<ContactForm />);
+
+</script>
+</body>
+</html>
